@@ -1,0 +1,74 @@
+.product-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 0px 10px rgba(5, 0, 8, 0.367);
+  cursor: pointer;
+  width: 90%;
+  margin-left: 20px;
+  height: 450px;
+}
+
+
+/* IMAGE FIX MAGIC */
+.product-image-box {
+  width: 100%;
+  height: 270px;        /* ALL IMAGES SAME HEIGHT */
+  /* overflow: hidden; */
+  border-radius: 12px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  /* image crop होणार नाही */
+}
+
+/* CONTENT */
+.product-card h3 {
+  margin: 10px 0 5px;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* BUTTON */
+.enquiry-btn {
+  margin-top: 12px;
+  padding: 10px 22px;
+  background-color: #2e7d32;
+  color: #fff;
+  border-radius: 25px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.enquiry-btn:hover {
+  background-color: #1b5e20;
+}
+
+@media (max-width: 768px) {
+  .product-card {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .product-card h3 {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-card h3 {
+    font-size: 14px;
+  }
+}
+

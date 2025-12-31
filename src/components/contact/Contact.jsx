@@ -1,0 +1,354 @@
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import BackButton from "../backbutton/BackButton";
+import "./Contact.css";
+
+const ContactPage = () => {
+  const baseURL = import.meta.env.VITE_URL;
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    product: "",
+    country: "",
+    message: "",
+  });
+
+  const [success, setSuccess] = useState(false);
+
+  const location = useLocation();
+
+
+
+  // Product name auto fill
+  
+   useEffect(() => {
+    if (location.state?.productName) {
+      setFormData((prev) => ({
+        ...prev,
+        product: location.state.productName,
+      }));
+    }
+  }, [location.state]);
+
+  // const handleChange = (e) => {
+  //   const { name, value } = e.target;
+  //   setFormData({ ...formData, [name]: value });
+  // };
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    console.log("📨 Contact Form Data:", formData);
+
+    // Show success message
+    setSuccess(true);
+
+    // Reset form fields
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      product: "",
+      country: "",
+      message: "",
+    });
+
+    // Hide success message after 3 seconds
+    setTimeout(() => setSuccess(false), 3000);
+  };
+
+
+
+  const [manpowerData, setManpowerData] = useState({
+  name: "",
+  phone: "",
+  requirement: "",
+});
+
+const [manpowerSuccess, setManpowerSuccess] = useState(false);
+
+const handleManpowerChange = (e) => {
+  setManpowerData({
+    ...manpowerData,
+    [e.target.name]: e.target.value,
+  });
+};
+
+const handleManpowerSubmit = (e) => {
+  e.preventDefault();
+
+  console.log("👷 Manpower Enquiry:", manpowerData);
+
+  setManpowerSuccess(true);
+
+  setManpowerData({
+    name: "",
+    phone: "",
+    requirement: "",
+  });
+
+  setTimeout(() => setManpowerSuccess(false), 3000);
+};
+
+  
+
+  return (
+    <>
+      <BackButton />
+      <section className="  py-5 bg-light">
+        <div className="container px-3 px-md-0">
+          {/* PAGE TITLE */}
+          <div className="text-center mb-4 mb-md-5">
+            <h2 className="fw-bold" style={{ fontSize: "45px" }}>
+              Contact Us
+            </h2>
+            <p className="text-muted">
+              Get in touch with POSITIVE ENTERPRISES for bulk Products supply
+              worldwide
+            </p>
+          </div>
+
+          <div className="row g-4">
+            {/* CONTACT DETAILS */}
+            <div className="col-12 col-md-5">
+              <div className="card shadow-sm h-100">
+                <div className="card-body">
+                  <h4 className="fw-bold mb-3 text-center">
+                    POSITIVE ENTERPRISES
+                  </h4>
+                  <p>
+                    Connect with <strong>POSITIVE ENTERPRISES</strong>, a
+                    trusted bulk Agro,Stationary and Machinery Parts supplier in
+                    India, serving Shops , farms and wholesale buyers worldwide.
+                  </p>
+                  <p>
+                    📍  Plot no 19, Gat no 321, Mule Nagari, Taroda BK, Nanded, Maharashtra , India, PIN - 431605.
+                  </p>
+                  <p className="mt-5">📞 +91 887 977 74577</p>
+                  {/* <p>📞 +91 9707809752</p> */}
+              
+                  <p>
+                    <a
+                      href="mailto:https://mail.google.com/mail/u/0/#inbox?compose=DmwnWrRmTgRNTDBnChjvQhZzvqfGkNVvBzlZjXRWwwdLQbVjdtzGDGxpzlLfDfbXzhSbpZKJcVWq" 
+                      style={{ color: "#2e7d32", textDecoration: "none" }}
+                    >
+                     ✉️ sharad_pawar160@gmail.com
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* CONTACT FORM */}
+            <div className="col-12 col-md-7">
+              <div className="card shadow-sm">
+                <div className="card-body">
+                  <h5 className="fw-bold mb-3">Send Us a Message</h5>
+
+                  {/* SUCCESS MESSAGE */}
+                  {success && (
+                    <div className="alert alert-success">
+                      Your enquiry has been submitted successfully!
+                    </div>
+                  )}
+
+                  <form onSubmit={handleSubmit}>
+                    <div className="row g-3">
+                      <div className="col-md-6">
+                        <input
+                          type="text"
+                          name="name"
+                          className="form-control"
+                          placeholder="Your Name"
+                          required
+                          value={formData.name}
+                          onChange={handleChange}
+                        />
+                      </div>
+
+                      <div className="col-md-6">
+                        <input
+                          type="email"
+                          name="email"
+                          className="form-control"
+                          placeholder="Your Email"
+                          required
+                          value={formData.email}
+                          onChange={handleChange}
+                        />
+                      </div>
+
+                      <div className="col-md-6">
+                        <input
+                          type="tel"
+                          name="phone"
+                          className="form-control"
+                          placeholder="Mobile Number"
+                          required
+                          value={formData.phone}
+                          onChange={handleChange}
+                        />
+                      </div>
+
+                      <div className="col-md-6">
+                        <input
+                          type="text"
+                          name="product"
+                          className="form-control"
+                          placeholder="Product Interested In"
+                          value={formData.product}
+                          onChange={handleChange}
+                        />
+                      </div>
+                      <div className="col-md-6">
+                        <input
+                          type="text"
+                          name="country"
+                          className="form-control"
+                          placeholder="country"
+                          value={formData.country}
+                          onChange={handleChange}
+                        />
+                      </div>
+
+                      <div className="col-12">
+                        <textarea
+                          name="message"
+                          className="form-control"
+                          rows="4"
+                          placeholder="Your Message"
+                          required
+                          value={formData.message}
+                          onChange={handleChange}
+                        ></textarea>
+                      </div>
+
+                      <div className="col-12">
+                        <button type="submit" className="btn btn-primary w-100">
+                          Submit Enquiry
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+     
+     
+     
+     
+     
+                  {/* ================= MANPOWER SUPPLY ================= */}
+
+{/* ================= MANPOWER SUPPLY ================= */}
+<section className="manpower-section">
+  <div className="manpower-container">
+
+    {/* LEFT CONTENT */}
+    <div className="manpower-info">
+      <h2>Manpower Supply</h2>
+      <p>
+        We provide reliable skilled and unskilled manpower solutions for
+        factories, industries, warehouses and commercial projects.
+      </p>
+
+      <ul>
+        <li>✔ Skilled & Unskilled Workers</li>
+        <li>✔ Factory & Industrial Staff</li>
+        <li>✔ Warehouse & Packaging Workers</li>
+        <li>✔ Short-term & Long-term Deployment</li>
+      </ul>
+    </div>
+
+    {/* RIGHT FORM */}
+    <div className="manpower-form">
+      <h3>Manpower Enquiry</h3>
+
+      {manpowerSuccess && (
+        <div className="alert alert-success">
+          Manpower enquiry submitted successfully!
+        </div>
+      )}
+
+      <form onSubmit={handleManpowerSubmit}>
+        <input
+          type="text"
+          name="name"
+          placeholder="Your Name"
+          required
+          value={manpowerData.name}
+          onChange={handleManpowerChange}
+        />
+
+        <input
+          type="tel"
+          name="phone"
+          placeholder="Mobile Number"
+          required
+          value={manpowerData.phone}
+          onChange={handleManpowerChange}
+        />
+
+        <textarea
+          name="requirement"
+          placeholder="Manpower Requirement"
+          required
+          value={manpowerData.requirement}
+          onChange={handleManpowerChange}
+        ></textarea>
+
+        <button type="submit" className="btn btn-primary" >Send Enquiry</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+          {/* GOOGLE MAP */}
+          <div className="row mt-5">
+            <div className="col-12">
+              <div className="card shadow-sm">
+                <div className="card-body p-0">
+                  <iframe
+                    title="Shri Sai Trading Location"
+                    src="https://www.google.com/maps?q=Plot no 19 ,Gat no 321 ,Mule Nagari Taroda BK, Nanded Maharashtra PIN 431605&output=embed"
+                    width="100%"
+                    height="350"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+
+
+
+      
+    </>
+  );
+};
+
+export default ContactPage;

@@ -1,0 +1,86 @@
+/* ================= MANPOWER SUPPLY ================= */
+
+.manpower-section {
+  padding: 60px 20px;
+  background: #f9fafc;
+}
+
+.manpower-container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.manpower-info {
+  flex: 1;
+}
+
+.manpower-info h2 {
+  font-size: 32px;
+  color: #4c1d95;
+  margin-bottom: 15px;
+}
+
+.manpower-info p,
+.manpower-info li {
+  font-size: 16px;
+  color: #333;
+}
+
+.manpower-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.manpower-form {
+  flex: 1;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.manpower-form h3 {
+  color: #4c1d95;
+  margin-bottom: 15px;
+}
+
+.manpower-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.manpower-form input,
+.manpower-form textarea {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.manpower-form textarea {
+  resize: none;
+  height: 90px;
+}
+
+/* .manpower-form button {
+  background: rgb(5, 25, 5);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+} */
+
+
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .manpower-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
