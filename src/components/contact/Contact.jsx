@@ -2,27 +2,29 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import BackButton from "../backbutton/BackButton";
 import "./Contact.css";
+import axios from "axios";
 
 const ContactPage = () => {
-  const baseURL = import.meta.env.VITE_URL;
+  const API_BASE = import.meta.env.VITE_API_BASE_URL;
+  const domainName = import.meta.env.VITE_DOMAIN_NAME; // 🔥 IMPORTANT
+
+  const location = useLocation();
+
+  /* ================= CONTACT FORM ================= */
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     product: "",
+    city: "",
     country: "",
     message: "",
   });
 
   const [success, setSuccess] = useState(false);
 
-  const location = useLocation();
-
-
-
-  // Product name auto fill
-  
-   useEffect(() => {
+  /* 🔹 Product auto-fill from Product page */
+  useEffect(() => {
     if (location.state?.productName) {
       setFormData((prev) => ({
         ...prev,
@@ -31,92 +33,107 @@ const ContactPage = () => {
     }
   }, [location.state]);
 
-  // const handleChange = (e) => {
-  //   const { name, value } = e.target;
-  //   setFormData({ ...formData, [name]: value });
-  // };
-
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
-  const handleSubmit = (e) => {
+  /* ================= SUBMIT CONTACT FORM ================= */
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log("📨 Contact Form Data:", formData);
+    try {
+      await axios.post(`${API_BASE}/contact/submit`, {
+        ...formData,
+        domain: domainName, // ✅ SAME AS WORKING REF CODE
+      });
 
-    // Show success message
-    setSuccess(true);
+      setSuccess(true);
 
-    // Reset form fields
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      product: "",
-      country: "",
-      message: "",
-    });
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        product: "",
+        city: "",
+        country: "",
+        message: "",
+      });
 
-    // Hide success message after 3 seconds
-    setTimeout(() => setSuccess(false), 3000);
+      setTimeout(() => setSuccess(false), 3000);
+    } catch (error) {
+      console.error("Enquiry submit error:", error);
+      alert("Backend error: Enquiry not saved");
+    }
   };
 
-
-
+  /* ================= MANPOWER FORM ================= */
   const [manpowerData, setManpowerData] = useState({
-  name: "",
-  phone: "",
-  requirement: "",
-});
-
-const [manpowerSuccess, setManpowerSuccess] = useState(false);
-
-const handleManpowerChange = (e) => {
-  setManpowerData({
-    ...manpowerData,
-    [e.target.name]: e.target.value,
-  });
-};
-
-const handleManpowerSubmit = (e) => {
-  e.preventDefault();
-
-  console.log("👷 Manpower Enquiry:", manpowerData);
-
-  setManpowerSuccess(true);
-
-  setManpowerData({
     name: "",
     phone: "",
+    company: "",
+    address: "",
     requirement: "",
   });
 
-  setTimeout(() => setManpowerSuccess(false), 3000);
-};
+  const [manpowerSuccess, setManpowerSuccess] = useState(false);
 
-  
+  const handleManpowerChange = (e) => {
+    const { name, value } = e.target;
+    setManpowerData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleManpowerSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      await axios.post(`${API_BASE}/enquiry`, {
+        ...manpowerData,
+        domain: domainName,
+        type: "manpower",
+      });
+
+      setManpowerSuccess(true);
+
+      setManpowerData({
+        name: "",
+        phone: "",
+        company: "",
+        address: "",
+        requirement: "",
+      });
+
+      setTimeout(() => setManpowerSuccess(false), 3000);
+    } catch (err) {
+      console.error("Manpower enquiry error:", err);
+    }
+  };
 
   return (
     <>
       <BackButton />
-      <section className="  py-5 bg-light">
+
+      <section className="py-5 bg-light">
         <div className="container px-3 px-md-0">
+
           {/* PAGE TITLE */}
           <div className="text-center mb-4 mb-md-5">
             <h2 className="fw-bold" style={{ fontSize: "45px" }}>
               Contact Us
             </h2>
             <p className="text-muted">
-              Get in touch with POSITIVE ENTERPRISES for bulk Products supply
-              worldwide
+              Get in touch with POSITIVE ENTERPRISES for bulk Products supply worldwide
             </p>
           </div>
 
           <div className="row g-4">
+
             {/* CONTACT DETAILS */}
             <div className="col-12 col-md-5">
               <div className="card shadow-sm h-100">
@@ -125,22 +142,20 @@ const handleManpowerSubmit = (e) => {
                     POSITIVE ENTERPRISES
                   </h4>
                   <p>
-                    Connect with <strong>POSITIVE ENTERPRISES</strong>, a
-                    trusted bulk Agro,Stationary and Machinery Parts supplier in
-                    India, serving Shops , farms and wholesale buyers worldwide.
+                    Connect with <strong>POSITIVE ENTERPRISES</strong>, a trusted bulk Agro,
+                    Stationary and Machinery Parts supplier worldwide.
                   </p>
                   <p>
-                    📍  Plot no 19, Gat no 321, Mule Nagari, Taroda BK, Nanded, Maharashtra , India, PIN - 431605.
+                    📍 Plot no 19, Gat no 321, Mule Nagari, Taroda BK, Nanded,
+                    Maharashtra , India, PIN - 431605.
                   </p>
                   <p className="mt-5">📞 +91 887 977 74577</p>
-                  {/* <p>📞 +91 9707809752</p> */}
-              
                   <p>
                     <a
-                      href="mailto:https://mail.google.com/mail/u/0/#inbox?compose=DmwnWrRmTgRNTDBnChjvQhZzvqfGkNVvBzlZjXRWwwdLQbVjdtzGDGxpzlLfDfbXzhSbpZKJcVWq" 
+                      href="mailto:sharad_pawar160@gmail.com"
                       style={{ color: "#2e7d32", textDecoration: "none" }}
                     >
-                     ✉️ sharad_pawar160@gmail.com
+                      ✉️ sharad_pawar160@gmail.com
                     </a>
                   </p>
                 </div>
@@ -149,11 +164,10 @@ const handleManpowerSubmit = (e) => {
 
             {/* CONTACT FORM */}
             <div className="col-12 col-md-7">
-              <div className="card shadow-sm">
-                <div className="card-body">
+              <div className="card shadow-sm ">
+                <div className="card-body" style={{backgroundColor:"rgba(224, 227, 225, 0.54)"}}>
                   <h5 className="fw-bold mb-3">Send Us a Message</h5>
 
-                  {/* SUCCESS MESSAGE */}
                   {success && (
                     <div className="alert alert-success">
                       Your enquiry has been submitted successfully!
@@ -162,6 +176,7 @@ const handleManpowerSubmit = (e) => {
 
                   <form onSubmit={handleSubmit}>
                     <div className="row g-3">
+
                       <div className="col-md-6">
                         <input
                           type="text"
@@ -208,12 +223,24 @@ const handleManpowerSubmit = (e) => {
                           onChange={handleChange}
                         />
                       </div>
+
+                      <div className="col-md-6">
+                        <input
+                          type="text"
+                          name="city"
+                          className="form-control"
+                          placeholder="City"
+                          value={formData.city}
+                          onChange={handleChange}
+                        />
+                      </div>
+
                       <div className="col-md-6">
                         <input
                           type="text"
                           name="country"
                           className="form-control"
-                          placeholder="country"
+                          placeholder="Country"
                           value={formData.country}
                           onChange={handleChange}
                         />
@@ -236,117 +263,62 @@ const handleManpowerSubmit = (e) => {
                           Submit Enquiry
                         </button>
                       </div>
+
                     </div>
                   </form>
                 </div>
               </div>
             </div>
+
           </div>
 
-     
-     
-     
-     
-     
-                  {/* ================= MANPOWER SUPPLY ================= */}
+          {/* MANPOWER SECTION (UNCHANGED UI) */}
+          <section className="manpower-section">
+            <div className="manpower-container">
 
-{/* ================= MANPOWER SUPPLY ================= */}
-<section className="manpower-section">
-  <div className="manpower-container">
-
-    {/* LEFT CONTENT */}
-    <div className="manpower-info">
-      <h2>Manpower Supply</h2>
-      <p>
-        We provide reliable skilled and unskilled manpower solutions for
-        factories, industries, warehouses and commercial projects.
-      </p>
-
-      <ul>
-        <li>✔ Skilled & Unskilled Workers</li>
-        <li>✔ Factory & Industrial Staff</li>
-        <li>✔ Warehouse & Packaging Workers</li>
-        <li>✔ Short-term & Long-term Deployment</li>
-      </ul>
-    </div>
-
-    {/* RIGHT FORM */}
-    <div className="manpower-form">
-      <h3>Manpower Enquiry</h3>
-
-      {manpowerSuccess && (
-        <div className="alert alert-success">
-          Manpower enquiry submitted successfully!
-        </div>
-      )}
-
-      <form onSubmit={handleManpowerSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Your Name"
-          required
-          value={manpowerData.name}
-          onChange={handleManpowerChange}
-        />
-
-        <input
-          type="tel"
-          name="phone"
-          placeholder="Mobile Number"
-          required
-          value={manpowerData.phone}
-          onChange={handleManpowerChange}
-        />
-
-        <textarea
-          name="requirement"
-          placeholder="Manpower Requirement"
-          required
-          value={manpowerData.requirement}
-          onChange={handleManpowerChange}
-        ></textarea>
-
-        <button type="submit" className="btn btn-primary" >Send Enquiry</button>
-      </form>
-    </div>
-
-  </div>
-</section>
-
-
-
-
-
-          {/* GOOGLE MAP */}
-          <div className="row mt-5">
-            <div className="col-12">
-              <div className="card shadow-sm">
-                <div className="card-body p-0">
-                  <iframe
-                    title="Shri Sai Trading Location"
-                    src="https://www.google.com/maps?q=Plot no 19 ,Gat no 321 ,Mule Nagari Taroda BK, Nanded Maharashtra PIN 431605&output=embed"
-                    width="100%"
-                    height="350"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                  ></iframe>
-                </div>
+              <div className="manpower-info">
+                <h2>Manpower Supply</h2>
+                <p>
+                  We provide reliable skilled and unskilled manpower solutions.
+                </p>
               </div>
+
+              <div className="manpower-form">
+                <h3>Manpower Enquiry</h3>
+
+                {manpowerSuccess && (
+                  <div className="alert alert-success">
+                    Manpower enquiry submitted successfully!
+                  </div>
+                )}
+
+                <form onSubmit={handleManpowerSubmit}>
+                  <input type="text" name="name" placeholder="Your Name" required
+                    value={manpowerData.name} onChange={handleManpowerChange} />
+
+                  <input type="tel" name="phone" placeholder="Mobile Number" required
+                    value={manpowerData.phone} onChange={handleManpowerChange} />
+
+                  <input type="text" name="company" placeholder="Company Name" required
+                    value={manpowerData.company} onChange={handleManpowerChange} />
+
+                  <input type="text" name="address" placeholder="Place of Work" required
+                    value={manpowerData.address} onChange={handleManpowerChange} />
+
+                  <textarea name="requirement" placeholder="Manpower Requirement" required
+                    value={manpowerData.requirement} onChange={handleManpowerChange} />
+
+                  <button type="submit" className="btn btn-primary">
+                    Send Enquiry
+                  </button>
+                </form>
+              </div>
+
             </div>
-          </div>
+          </section>
+
         </div>
       </section>
-
-
-
-
-
-
-
-
-      
     </>
   );
 };

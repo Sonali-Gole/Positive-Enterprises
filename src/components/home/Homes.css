@@ -41,6 +41,7 @@ body, html {
 .hero-image.active {
   opacity: 1;
   transform: scale(1);
+  margin-top: 50px;
 }
 
 /* HERO CONTENT */
@@ -151,8 +152,7 @@ body, html {
 /* ================= TOP FEATURES STRIP ================= */
 
 .top-features {
-  max-width: 1500px;
-  /* margin: -60px auto 60px; */
+  max-width: 1550px;
   background: #fff;
   border-radius: 14px;
   box-shadow: 0 15px 40px rgba(0,0,0,0.08);
@@ -161,6 +161,9 @@ body, html {
   grid-template-columns: repeat(4, 1fr);
   gap: 30px;
 }
+
+
+
 
 .top-feature-card {
   display: flex;
@@ -319,3 +322,5 @@ body, html {
     font-size: 2rem;
   }
 }
+
+

@@ -17,45 +17,45 @@
 // }
 
 
-import { useParams, Link } from "react-router-dom";
-import { productsData } from "../product/productsData";
-import ProductCard from "../product/ProductCard";
+// import { useParams, Link } from "react-router-dom";
+// import { productsData } from "../product/productsData";
+// import ProductCard from "../product/ProductCard";
 
-import "./product.css";   // css file same ठेवा
-import BackButton from "../backbutton/BackButton";
+// import "./product.css";   // css file same ठेवा
+// import BackButton from "../backbutton/BackButton";
 
-export default function ProductsPage() {
-  const { category } = useParams();
-  const products = productsData[category] || [];
-
-
-  return (
+// export default function ProductsPage() {
+//   const { category } = useParams();
+//   const products = productsData[category] || [];
 
 
-    <>
-    <BackButton/>
-    <div className="products-page">
+//   return (
 
-      {/* CATEGORY TITLE */}
-      <h2 className="category-title">
-        {category?.toUpperCase()} PRODUCTS
-      </h2>
-{/* 
-      {/* 👉 GET ENQUIRY BUTTON */}
-      {/* <div className="enquiry-btn-wrapper">
-        <Link to="/contact" className="enquiry-btn">
-          Get Enquiry
-        </Link>
-      </div> */} 
 
-      {/* PRODUCTS GRID */}
-      <div className="products-grid">
-        {products.map((p) => (
-          <ProductCard key={p.id} product={p}  />
-        ))}
-      </div>
+//     <>
+//     <BackButton/>
+//     <div className="products-page">
 
-    </div>
-    </>
-  );
-}
+//       {/* CATEGORY TITLE */}
+//       <h2 className="category-title">
+//         {category?.toUpperCase()} PRODUCTS
+//       </h2>
+// {/* 
+//       {/* 👉 GET ENQUIRY BUTTON */}
+//       {/* <div className="enquiry-btn-wrapper">
+//         <Link to="/contact" className="enquiry-btn">
+//           Get Enquiry
+//         </Link>
+//       </div> */} 
+
+//       {/* PRODUCTS GRID */}
+//       <div className="products-grid">
+//         {products.map((p) => (
+//           <ProductCard key={p.id} product={p}  />
+//         ))}
+//       </div>
+
+//     </div>
+//     </>
+//   );
+// }

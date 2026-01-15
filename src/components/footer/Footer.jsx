@@ -77,7 +77,7 @@ const Footer = () => {
               India.
             </p>
             <p>+91 8879774577</p>
-            <p>sharad_pawar160@gmail.com</p>
+            <a style={{color:"black"}} href="mailto:sharad_pawar160@gmail.com">sharad_pawar160@gmail.com</a>
           </div>
 
           {/* Gallery */}

@@ -1,5 +1,5 @@
 .back-btn {
-  margin: 10px 0 10px 10px;
+  margin: 100px 0 10px 10px;
   /* background: #ffffff; */
   border: 1px solid #000000;
   width: 30px;
@@ -13,11 +13,13 @@
   justify-content: center;
   box-shadow: 0 0px 10px rgba(0,0,0,0.1);
   transition: all 0.3s ease;
+
 }
 
 .back-btn:hover {
   background: #a5a9a6;
   color: #fffefe;
+ 
 }
 
 /* Mobile Responsive */
@@ -26,6 +28,6 @@
     width: 25px;
     height: 25px;
     font-size: 20px;
-    margin: 5px 0 5px 5px;
+    margin: 100px 0 5px 5px;
   }
 }

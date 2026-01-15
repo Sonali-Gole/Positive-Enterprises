@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0px 15px;
-  background: linear-gradient(90deg, #803082, #45c643);
+  background: linear-gradient(90deg, #783a76, #011d04f2);
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
   position: fixed;      /* ✅ FIXED */
   top: 0;
@@ -54,7 +54,7 @@
 
 .nav-center h1 {
   font-size: 25px;
-  font-weight: 500;
+  font-weight: 600;
   color: #fff;
   letter-spacing: 1.5px;
   font-style:normal ;
@@ -75,10 +75,10 @@
 
 .nav-links a,
 .products-text {
-  color: #040605;
+  color: #fffa9ae7;
   text-decoration: none;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 500;
   transition: all 0.3s ease;
   display: inline-block;
 }
@@ -235,4 +235,78 @@
   .nav-links.show {
     display: flex; /* 🟢 click var open */
   }
+    .dropdown-trigger {
+    color: #fff;
+    font-size: 18px;
+  }
+}
+
+
+/* DROPDOWN */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 120%;
+  left: 0;
+  background: #fff;
+  min-width: 220px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  display: none;
+  flex-direction: column;
+  z-index: 10000;
+}
+
+
+
+.dropdown-menu.open {
+  display: block;
+}
+
+.dropdown-menu li {
+  padding: 10px 15px;
+}
+
+.dropdown-menu li a {
+  color: #333;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-menu li a:hover {
+  background: #f5f5f5;
+}
+
+
+/* PRODUCTS TEXT SAME AS OTHER LINKS */
+.dropdown-trigger {
+  color: #fffa9ae7;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+/* hover effect same */
+.dropdown-trigger:hover {
+  color: #000;
+}
+
+/* underline hover same as li */
+.nav-links li.dropdown::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 3px;
+  background-color: #59d835;
+  transition: width 0.3s ease;
+}
+
+.nav-links li.dropdown:hover::after {
+  width: 100%;
 }

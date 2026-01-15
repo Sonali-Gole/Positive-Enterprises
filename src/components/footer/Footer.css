@@ -36,7 +36,7 @@
 
 /* Footer */
 .footer {
-background:linear-gradient(90deg, #8a548b, #45c643);;
+background:linear-gradient(90deg, #8a548b, #0d860b);;
   padding: 80px 20px 0;
   color: #0c160d;
 }
@@ -63,6 +63,13 @@ background:linear-gradient(90deg, #8a548b, #45c643);;
   margin-top: 6px;
 
 }
+
+.brand{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* desktop */
+}
+ 
 
 .brand h3 {
   font-size: 22px;
@@ -107,16 +114,18 @@ background:linear-gradient(90deg, #8a548b, #45c643);;
 }
 
 .footer-logo{
-  margin-left: -60px;
+  margin-left: -70px;
   height: 40px;
-  width: 50%;
+  width: 150px;
+  max-width: 100%;
   margin-top: -2px;
+  display: block;
 }
 
 
 .footer-col ul {
   list-style: none;
-  padding: 0;
+  padding:0;
 }
 .footer-col ul li {
   margin-bottom: 10px;

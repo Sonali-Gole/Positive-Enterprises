@@ -68,7 +68,10 @@ const HomePage = () => {
 
           {/* TOP FEATURES STRIP */}
 <section className="top-features  mt-5">
-  <div className="top-feature-card">
+  
+
+
+    <div className="top-feature-card ">
     <img src={h1} alt="agro" />
    
     <div className="top-feature-text  ">
@@ -101,7 +104,7 @@ const HomePage = () => {
     <p>Tailored export solutions</p>
    </div>
   </div>
-</section>
+ </section>
 
 
 
@@ -297,34 +300,34 @@ const HomePage = () => {
 
   <div className="features-grid">
 
-       <Link to="/category/agro" className="product-card">
+       <div className="product-card">
         <img src={hagro} alt="agro" />
         <h3>Agro Products</h3>
         <p>High quality agricultural products</p>
-      </Link>
+      </div>
     {/* </div> */}
 
     {/* <div className="feature-card"> */}
       
-       <Link to="/category/stationary" className="product-card">
+       <div  className="product-card">
         <img src={hstationary} alt="Stationary " />
    
       <h3>Stationary</h3>
       <p>Wide range of office and school stationary.</p>
-      </Link>
+      </div>
     {/* </div> */}
 
     {/* <div className="feature-card"> */}
-       <Link to="/category/machinery" className="product-card">
+       <div className="product-card">
       <img src={hmachine} alt="Machinery"/>
       <h3>Machinery</h3>
       <p>Durable and reliable machinery for your operations.</p>
-      </Link>
-       <Link to="/category/textiles" className="product-card">
+      </div>
+       <div className="product-card">
       <img src={htshirt} alt="Texttiles"/>
      <div className="head"> <h3>Textiles</h3></div>
       <p>Durable and reliable machinery for your operations.</p>
-      </Link>
+      </div>
     {/* </div> */}
   </div>
 </section>

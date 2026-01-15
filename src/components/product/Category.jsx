@@ -62,40 +62,40 @@
 // export default Category;
 
 
-import React from "react";
-import { useParams } from "react-router-dom";
-import { productsData } from "../product/productsData";
-import BackButton from "../backbutton/BackButton";
-import ProductCard from "../product/ProductCard";
+// import React from "react";
+// import { useParams } from "react-router-dom";
+// import { productsData } from "../product/productsData";
+// import BackButton from "../backbutton/BackButton";
+// import ProductCard from "../product/ProductCard";
 
-import "./product.css";
+// import "./product.css";
 
-const Category = () => {
-  const { name } = useParams();
+// const Category = () => {
+//   const { name } = useParams();
 
-  const items = productsData[name?.toLowerCase()] || [];
+//   const items = productsData[name?.toLowerCase()] || [];
 
-  if (!items.length) {
-    return <h2 style={{ textAlign: "center" }}>No Products Found</h2>;
-  }
+//   if (!items.length) {
+//     return <h2 style={{ textAlign: "center" }}>No Products Found</h2>;
+//   }
 
-  return (
-    <>
-      <BackButton />
+//   return (
+//     <>
+//       <BackButton />
 
-      <div className="category-page">
-        <h2 className="category-title">
-          {name.toUpperCase()} PRODUCTS
-        </h2>
+//       <div className="category-page">
+//         <h2 className="category-title">
+//           {name.toUpperCase()} PRODUCTS
+//         </h2>
 
-        <div className="products-grid">
-          {items.map((item) => (
-            <ProductCard key={item.id} product={item} />
-          ))}
-        </div>
-      </div>
-    </>
-  );
-};
+//         <div className="products-grid">
+//           {items.map((item) => (
+//             <ProductCard key={item.id} product={item} />
+//           ))}
+//         </div>
+//       </div>
+//     </>
+//   );
+// };
 
-export default Category;
+// export default Category;

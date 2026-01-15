@@ -9,9 +9,9 @@ import About from "./components/about/About";
 import Contact from "./components/contact/Contact";
 
 import Products from "./components/product/Products";
-import ProductsPage from "./components/product/ProductsPage";
-import Category from "./components/product/Category";
-import ProductDetails from "./components/product/ProductDetails";
+// import ProductsPage from "./components/product/ProductsPage";
+// import Category from "./components/product/Category";
+// import ProductDetails from "./components/product/ProductDetails";
 
 export default function App() {
   return (
@@ -23,10 +23,10 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
 
-        <Route path="/products" element={<Products />} />
-        <Route path="/products/:category" element={<ProductsPage />} />
-        <Route path="/product/:id" element={<ProductDetails />} />
-        <Route path="/category/:name" element={<Category />} />
+        <Route path="/products/:category" element={<Products />} />
+        {/* <Route path="/products/:category" element={<ProductsPage />} /> */}
+        {/* <Route path="/product/:id" element={<ProductDetails />} /> */}
+        {/* <Route path="/category/:name" element={<Category />} /> */}
       </Routes>
       <Footer />
     </BrowserRouter>
