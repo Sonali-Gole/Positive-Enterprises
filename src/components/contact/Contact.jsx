@@ -9,6 +9,7 @@ const ContactPage = () => {
   const domainName = import.meta.env.VITE_DOMAIN_NAME; // 🔥 IMPORTANT
 
   const location = useLocation();
+  const [contactInfo, setContactInfo] = useState(null);
 
   /* ================= CONTACT FORM ================= */
   const [formData, setFormData] = useState({
@@ -32,6 +33,21 @@ const ContactPage = () => {
       }));
     }
   }, [location.state]);
+
+useEffect(() => {
+  const fetchContactInfo = async () => {
+    try {
+      const res = await axios.get(
+        `${API_BASE}/contact-page?domainName=${domainName}`
+      );
+      setContactInfo(res.data);
+    } catch (err) {
+      console.error("Contact info fetch error", err);
+    }
+  };
+
+  fetchContactInfo();
+}, [API_BASE, domainName]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -145,17 +161,15 @@ const ContactPage = () => {
                     Connect with <strong>POSITIVE ENTERPRISES</strong>, a trusted bulk Agro,
                     Stationary and Machinery Parts supplier worldwide.
                   </p>
-                  <p>
-                    📍 Plot no 19, Gat no 321, Mule Nagari, Taroda BK, Nanded,
-                    Maharashtra , India, PIN - 431605.
-                  </p>
-                  <p className="mt-5">📞 +91 887 977 74577</p>
+                 <p> 📍 {contactInfo?.description}</p>
+                 <p className="mt-5">📞{contactInfo?.phone}</p>
+                 {/* <p>📩{contactInfo?.email}</p> */}
                   <p>
                     <a
                       href="mailto:sharad_pawar160@gmail.com"
                       style={{ color: "#2e7d32", textDecoration: "none" }}
                     >
-                      ✉️ sharad_pawar160@gmail.com
+                      ✉️{contactInfo?.email}
                     </a>
                   </p>
                 </div>
